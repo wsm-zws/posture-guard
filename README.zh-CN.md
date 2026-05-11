@@ -24,7 +24,7 @@ pip install -r requirements.txt
 ## 使用
 
 ```bash
-python main.py
+python -m src
 ```
 
 按下 `q` 键退出预览窗口。
@@ -35,14 +35,22 @@ python main.py
 
 ## 项目结构
 
-| 文件 | 说明 |
-|------|------|
-| `main.py` | 入口、摄像头循环和 UI |
-| `pose_detector.py` | MediaPipe Pose 封装 |
-| `posture_analyzer.py` | 姿态评分和规则引擎 |
-| `alert_manager.py` | 音视频警报处理 |
-| `camera.py` | 摄像头抽象层 |
-| `config.py` | 用户可配置参数 |
+```
+posture-guard/
+├── src/                    # Python 包
+│   ├── main.py             # 入口
+│   ├── gui.py              # Tkinter 界面
+│   ├── worker.py           # 摄像头处理线程
+│   ├── config.py           # 配置管理
+│   ├── camera.py           # 摄像头抽象层
+│   ├── pose_detector.py    # MediaPipe Pose 封装
+│   ├── posture_analyzer.py # 姿态评分和规则引擎
+│   └── alert_manager.py    # 音视频警报处理
+├── tests/                  # 测试
+├── resources/              # 模型、图标等
+├── requirements.txt
+└── README.zh-CN.md
+```
 
 ## 许可证
 

@@ -37,7 +37,6 @@ class PostureAnalyzer:
         rh = landmarks[self.L.RIGHT_HIP.value]
         nose = landmarks[self.L.NOSE.value]
 
-        # Midpoints
         ear_x = (le.x + re.x) / 2
         ear_y = (le.y + re.y) / 2
         sh_x = (ls.x + rs.x) / 2
@@ -71,10 +70,9 @@ class PostureAnalyzer:
         spine_deg = abs(math.degrees(math.atan2(spine_dx, -spine_dy)))
         result.spine_angle_deg = spine_deg
 
-        # z values: meters, ~centered at hip.  negative = closer to camera.
         shoulder_z = (ls.z + rs.z) / 2
         hip_z = (lh.z + rh.z) / 2
-        rounded = shoulder_z < hip_z - 0.06  # shoulders 6cm+ forward of hips
+        rounded = shoulder_z < hip_z - 0.06
         nose_ahead = abs(nose.x - sh_x) / sh_width > 0.35
 
         if spine_deg > self.hunch_threshold and (rounded or nose_ahead):
@@ -84,7 +82,6 @@ class PostureAnalyzer:
         tilt = abs(math.degrees(math.atan2(rs.y - ls.y, rs.x - ls.x)))
         result.shoulder_tilt_deg = tilt
 
-        # ── Assemble messages ──
         parts = []
         if result.has_forward_head:
             parts.append(f"Forward head {fwd_deg:.0f}°")

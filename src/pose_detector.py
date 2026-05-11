@@ -37,7 +37,6 @@ class PoseDetector:
         h, w = frame_bgr.shape[:2]
         landmarks = result.pose_landmarks[0]
 
-        # Connections as pairs of landmark indices (COCO topology)
         connections = [
             (0, 1), (1, 2), (2, 3), (3, 7),
             (0, 4), (4, 5), (5, 6), (6, 8),
@@ -50,7 +49,6 @@ class PoseDetector:
             (11, 23), (12, 24),
         ]
 
-        # Draw connections
         for start, end in connections:
             if start >= len(landmarks) or end >= len(landmarks):
                 continue
@@ -60,7 +58,6 @@ class PoseDetector:
             y2 = int(landmarks[end].y * h)
             cv2.line(frame_bgr, (x1, y1), (x2, y2), (0, 255, 0), 2)
 
-        # Draw landmark dots
         for lm in landmarks:
             x = int(lm.x * w)
             y = int(lm.y * h)

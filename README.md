@@ -26,7 +26,7 @@ pip install -r requirements.txt
 ## Usage
 
 ```bash
-python main.py
+python -m src
 ```
 
 Press `q` to quit the preview window.
@@ -37,14 +37,22 @@ Edit `config.py` to adjust detection sensitivity, alert intervals, and display o
 
 ## Project Structure
 
-| File | Description |
-|------|-------------|
-| `main.py` | Entry point, camera loop, and UI |
-| `pose_detector.py` | MediaPipe Pose wrapper |
-| `posture_analyzer.py` | Posture scoring & rule engine |
-| `alert_manager.py` | Audio/visual alert handling |
-| `camera.py` | Camera abstraction layer |
-| `config.py` | User-configurable parameters |
+```
+posture-guard/
+├── src/                    # Python package
+│   ├── main.py             # Entry point
+│   ├── gui.py              # Tkinter GUI
+│   ├── worker.py           # Camera processing thread
+│   ├── config.py           # Configuration management
+│   ├── camera.py           # Camera abstraction layer
+│   ├── pose_detector.py    # MediaPipe Pose wrapper
+│   ├── posture_analyzer.py # Posture scoring & rule engine
+│   └── alert_manager.py    # Audio/visual alert handling
+├── tests/                  # Test suite
+├── resources/              # Models, icons, etc.
+├── requirements.txt
+└── README.md
+```
 
 ## License
 
